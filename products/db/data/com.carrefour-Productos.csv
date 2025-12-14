@@ -1,0 +1,11 @@
+ID,Codigo,Descripcion,Precio,createdAt,createdBy,modifiedAt,modifiedBy
+1,P001,Arroz largo fino 1kg,1250.50,2025-12-10T10:15:00Z,admin,2025-12-10T10:15:00Z,admin
+2,P002,Fideos spaghetti 500g,980.00,2025-12-10T10:16:00Z,admin,2025-12-10T10:16:00Z,admin
+3,P003,Aceite de girasol 900ml,2150.75,2025-12-10T10:17:00Z,admin,2025-12-10T10:17:00Z,admin
+4,P004,Azúcar refinada 1kg,1100.00,2025-12-10T10:18:00Z,admin,2025-12-10T10:18:00Z,admin
+5,P005,Harina 000 1kg,1050.25,2025-12-10T10:19:00Z,admin,2025-12-10T10:19:00Z,admin
+6,P006,Leche entera 1L,1350.00,2025-12-10T10:20:00Z,admin,2025-12-10T10:20:00Z,admin
+7,P007,Yerba mate 1kg,3200.90,2025-12-10T10:21:00Z,admin,2025-12-10T10:21:00Z,admin
+8,P008,Galletitas dulces 300g,890.60,2025-12-10T10:22:00Z,admin,2025-12-10T10:22:00Z,admin
+9,P009,Atún en lata 170g,2450.00,2025-12-10T10:23:00Z,admin,2025-12-10T10:23:00Z,admin
+10,P010,Café molido 250g,4100.99,2025-12-10T10:24:00Z,admin,2025-12-10T10:24:00Z,admin

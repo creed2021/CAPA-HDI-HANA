@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/UIComponent","com/carrefour/formularioproductos/model/models"],(e,o)=>{"use strict";return e.extend("com.carrefour.formularioproductos.Component",{metadata:{manifest:"json",interfaces:["sap.ui.core.IAsyncContentCreation"]},init(){e.prototype.init.apply(this,arguments);this.setModel(o.createDeviceModel(),"device");this.getRouter().initialize()}})});
+//# sourceMappingURL=Component.js.map

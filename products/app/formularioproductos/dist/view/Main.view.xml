@@ -1,0 +1,33 @@
+<mvc:View xmlns:form="sap.ui.layout.form" controllerName="com.carrefour.formularioproductos.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+  <Page id="page1" title="Crear producto">
+    <content>
+      <form:SimpleForm
+        id="form"
+        editable="true"
+        layout="ResponsiveGridLayout">
+
+        <Label id="lbl1" text="Código" />
+        <Input id="i1" value="{new>/codigo}" />
+
+        <Label id="lb2" text="Descripción" />
+        <Input id="i2" value="{new>/descripcion}" />
+
+        <Label id="lbl3" text="Precio" />
+        <Input id="i3" type="Number" value="{new>/precio}" />
+
+      </form:SimpleForm>
+    </content>
+
+    <footer>
+      <Toolbar id="t1">
+        
+        <Button id="b1" text="Guardar" type="Emphasized" press=".onSave"/>
+        <Button id="b2" text="Limpiar" press=".onClear"/>
+
+      </Toolbar>
+    </footer>
+  </Page>
+
+</mvc:View>

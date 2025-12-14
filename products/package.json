@@ -1,0 +1,74 @@
+{
+  "name": "products",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "private": true,
+
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9.5.2",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "rimraf": "^5.0.5",
+    "mbt": "^1.2.29"
+  },
+
+  "scripts": {
+    "start": "cds-serve",
+
+    "watch": "cds watch",
+    "watch:hybrid": "cds watch --profile hybrid",
+
+    "watch-formularioproductos": "cds watch --open com.carrefour.formularioproductos/index.html?sap-ui-xx-viewCache=false --livereload false",
+
+    "deploy:hana": "cds deploy --to hana --profile deploy",
+
+    "undeploy": "cf undeploy products --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+  },
+
+  "cds": {
+    "requires": {
+      "db": { "kind": "hana" },
+
+      "connectivity": true,
+      "destinations": true,
+      "html5-repo": true,
+      "portal": true
+    },
+
+    "[development]": {
+      "requires": {
+        "db": {
+          "kind": "sqlite",
+          "credentials": { "url": ":memory:" }
+        }
+      }
+    },
+
+    "[hybrid]": {
+      "requires": {
+        "db": { "kind": "hana" }
+      }
+    },
+
+    "[deploy]": {
+      "requires": {
+        "db": {
+          "kind": "hana",
+          "credentials": {
+            "user": "PRODUCTS_HDI_PRODUCTS_DB_DEPLOYER_1_C45ZIPYSMJ4ONUXDO07GRXYM4_DT",
+            "password": "VYi/Qxr[#<Zh1#S&A5MsP ED#I,b1<LTV _@@d+7XmVc?Kkc gzJr^Vh0|Yb:G6&ZpPXmy7k.,QcvqCT?M=/3;k~r&8=UAQVD[:I;wJ5?kb%*pF}%5&+D7Wg|~e40v24"
+          }
+        }
+      }
+    }
+  },
+
+  "workspaces": ["app/*"]
+}

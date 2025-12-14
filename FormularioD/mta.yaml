@@ -1,0 +1,57 @@
+_schema-version: "3.2"
+ID: FormularioD
+version: 0.0.1
+modules:
+- name: FormularioD-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: FormularioD-destination-service
+    parameters:
+      content-target: true
+  - name: FormularioD_html_repo_host
+    parameters:
+      service-key:
+        name: FormularioD_html_repo_host-key
+  - name: uaa_FormularioD
+    parameters:
+      service-key:
+        name: uaa_FormularioD-key
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: FormularioSydenoa_FormularioD_html_repo_host
+          ServiceInstanceName: FormularioD-html5-app-host-service
+          ServiceKeyName: FormularioD_html_repo_host-key
+          sap.cloud.service: FormularioSydenoa
+        - Authentication: OAuth2UserTokenExchange
+          Name: FormularioSydenoa_uaa_FormularioD
+          ServiceInstanceName: FormularioD-xsuaa-service
+          ServiceKeyName: uaa_FormularioD-key
+          sap.cloud.service: FormularioSydenoa
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+resources:
+- name: FormularioD-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      version: 1.0.0
+    service: destination
+    service-name: FormularioD-destination-service
+    service-plan: lite
+- name: FormularioD_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: FormularioD-html5-app-host-service
+    service-plan: app-host
+- name: uaa_FormularioD
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: FormularioD-xsuaa-service
+    service-plan: application
